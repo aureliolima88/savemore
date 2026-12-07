@@ -119,7 +119,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-STATIC_ROOT = BASE_DIR / 'static' #collectstatic /essa pasta não deve ir para o github
+STATIC_ROOT = BASE_DIR / 'staticfiles' #collectstatic /essa pasta não deve ir para o github
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
