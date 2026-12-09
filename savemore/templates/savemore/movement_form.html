@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+
+{% block title %}Savemore | Formulário de Movimento{% endblock title %}
+
+{% block content %}
+<h1>Adicionar Movimento</h1>
+<p>Preencha o formulário abaixo para adicionar um novo movimento.</p>
+
+<form method="post" action="{% url 'savemore:movement_create' %}">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="submit">Adicionar Movimento</button>
+</form>
+{% endblock %}

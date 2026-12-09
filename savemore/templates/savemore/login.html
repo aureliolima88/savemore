@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Savemore | Login{% endblock title %}
+
+{% block content %}
+    <h1>Login</h1>
+    <p>Faça login para continuar.</p>
+    <form action="{% url "savemore:login" %}" method="post">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit">Login</button>
+    </form>
+{% endblock content %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load filter_value %}
+
+{% block title %}Savemore | Página Inicial{% endblock title %}
+
+{% block content %}
+    <h1>Bem-vindo ao Savemore!</h1>
+    <p>Seu parceiro de economia.</p>
+    {% for movement in movements %}
+        <p>{{ movement.description }} - {{ movement.get_format_value }}</p>
+    {% endfor %}
+    <form method="post" action="{% url 'savemore:logout' %}">
+    {% csrf_token %}
+        <button type="submit">Sair</button>
+    </form>
+    <form method="get" action="{% url 'savemore:movement_create' %}">
+        <button type="submit">novo movimento</button>
+    </form>
+    <p><strong>Receita:</strong> {{ total_receita|format_value }}</p>
+    <p><strong>Despesa:</strong> {{ total_despesa|format_value }}</p>
+    <p><strong>Saldo:</strong> {{ total_balance|format_value }}</p>
+{% endblock content %}
