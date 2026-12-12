@@ -4,18 +4,32 @@
 {% block title %}Savemore | Página Inicial{% endblock title %}
 
 {% block content %}
+    <form role="search" method="GET">
+        <div>
+            <label for="pesquisa" class="form-label visually-hidden">Pesquisar</label>
+            <input id="pesquisa" class="form-control" type="search" placeholder="Pesquisar..." aria-label="Pesquisar" name="pesquisa" value="{{ request.GET.pesquisa }}">
+        </div>
+    </form>
+
     <h1>Bem-vindo ao Savemore!</h1>
     <p>Seu parceiro de economia.</p>
     {% for movement in movements %}
-        <p>{{ movement.description }} - {{ movement.get_format_value }}</p>
+        <p>{{ movement.description }} - {{ movement.get_format_value }} - {{movement.date.month}}</p>
+        <a class="btn btn-outline theme-primary" href="{% url "savemore:movement_update" movement.pk %}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
+            <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+            <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+            </svg>
+        </a>
     {% endfor %}
     <form method="post" action="{% url 'savemore:logout' %}">
     {% csrf_token %}
         <button type="submit">Sair</button>
     </form>
-    <form method="get" action="{% url 'savemore:movement_create' %}">
-        <button type="submit">novo movimento</button>
-    </form>
+    
+        <a class="btn btn-outline theme-primary" href="{% url "savemore:movement_create" %}">novo movimento</a>
+        
+    
     <p><strong>Receita:</strong> {{ total_receita|format_value }}</p>
     <p><strong>Despesa:</strong> {{ total_despesa|format_value }}</p>
     <p><strong>Saldo:</strong> {{ total_balance|format_value }}</p>

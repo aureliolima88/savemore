@@ -10,6 +10,7 @@ app_name = 'savemore'
 urlpatterns = [
     path('', views.MovementListView.as_view(), name='home'),
     path('movement/create/', views.MovementCreateView.as_view(), name='movement_create'),
-    path('login/', auth_views.LoginView.as_view(template_name='savemore/login.html'), name='login'),
+    path('movement/<int:pk>/update/', views.MovementUpdateView.as_view(), name='movement_update'),
+    path('login/', auth_views.LoginView.as_view(template_name='savemore/login.html', next_page='savemore:home', redirect_authenticated_user=True), name='login'),
     path('logout/', auth_views.LogoutView.as_view(next_page='savemore:login'), name='logout')
 ]

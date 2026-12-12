@@ -7,9 +7,13 @@
 <h1>Adicionar Movimento</h1>
 <p>Preencha o formulário abaixo para adicionar um novo movimento.</p>
 
-<form method="post" action="{% url 'savemore:movement_create' %}">
+<form method="post" action="">
     {% csrf_token %}
     {{form.as_p}}
-    <button type="submit">Adicionar Movimento</button>
+    {% if form.instance.pk %}
+    <button type="submit">Atualizar</button>
+    {% else %}
+    <button type="submit">novo movimento</button>
+    {% endif %}
 </form>
 {% endblock %}
