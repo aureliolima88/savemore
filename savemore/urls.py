@@ -12,5 +12,6 @@ urlpatterns = [
     path('movement/create/', views.MovementCreateView.as_view(), name='movement_create'),
     path('movement/<int:pk>/update/', views.MovementUpdateView.as_view(), name='movement_update'),
     path('login/', auth_views.LoginView.as_view(template_name='savemore/login.html', next_page='savemore:home', redirect_authenticated_user=True), name='login'),
-    path('logout/', auth_views.LogoutView.as_view(next_page='savemore:login'), name='logout')
+    path('logout/', auth_views.LogoutView.as_view(next_page='savemore:login'), name='logout'),
+    path('movement/<int:pk>/delete', views.MovementDeleteView.as_view(), name='movement_delete')
 ]

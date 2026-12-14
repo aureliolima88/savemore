@@ -1,0 +1,112 @@
+
+
+<!-- Barra compacta de ícones (visível abaixo de 1024px) -->
+<aside class="mini-sidebar sidebar-surface border-end d-flex flex-column align-items-center py-4 lg:d-none bg-2">
+    <button type="button" class="btn p-0 border-0 bg-transparent fg-white mb-4" data-bs-toggle="drawer" data-bs-target="#sidebarMenu" aria-label="Expandir menu">
+    <svg width="36" height="29"><use href="#icon-bootstrap"/></svg>
+    </button>
+
+    <hr class="w-75 border-secondary-subtle my-2">
+
+    <ul class="nav nav-pills flex-column align-items-center gap-2 bg-transparent p-0 mt-2 mb-auto">
+        <li class="nav-item">
+            <a href="#" class="nav-link active" title="Início">
+            <svg width="20" height="20"><use href="#icon-home"/></svg>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" title="Painel de controle">
+            <svg width="20" height="20"><use href="#icon-speedometer"/></svg>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" title="Pedidos">
+            <svg width="20" height="20"><use href="#icon-table"/></svg>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" title="Produtos">
+            <svg width="20" height="20"><use href="#icon-grid"/></svg>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" title="Clientes">
+            <svg width="20" height="20"><use href="#icon-people"/></svg>
+            </a>
+        </li>
+    </ul>
+
+    <hr class="w-75 border-secondary-subtle my-3">
+
+    <button type="button" class="btn p-0 border-0 bg-transparent" data-bs-toggle="drawer" data-bs-target="#sidebarMenu" aria-label="Perfil">
+    <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center fw-bold fg-white" style="width: 34px; height: 34px; font-size: 13px;">A</div>
+    </button>
+</aside>
+<!-- Barra lateral completa (Desktop >= 1024px | Drawer < 1024px) -->
+<aside class="sidebar-desktop-container sidebar-surface border-end bg-2">
+    <dialog class="lg:drawer drawer-start sidebar-surface fg-white h-100" id="sidebarMenu" aria-labelledby="sidebarLabel" style="--bs-drawer-width: 280px; --bs-drawer-inset: 0px; --bs-drawer-border-radius: 0px; --bs-drawer-bg: #111315;">
+        <div class="drawer-body d-flex flex-column justify-content-between h-100 w-100 p-5">
+            <div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <a href="#" class="d-flex align-items-center fg-white text-decoration-none gap-3">
+                <svg width="38" height="30"><use href="#icon-bootstrap"/></svg>
+                <span class="fs-xl fw-normal" id="sidebarLabel">SAVEMORE</span>
+                </a>
+                <button type="button" class="btn-close lg:d-none" data-bs-dismiss="drawer" aria-label="Fechar"></button>
+            </div>
+
+            <hr class="border-secondary-subtle my-4">
+            <ul class="nav nav-pills nav-pills-vertical sidebar-nav w-100 gap-2 bg-transparent p-0">
+                <li class="nav-item">
+                <a href="#" class="nav-link active justify-content-start gap-3" aria-current="page">
+                    <svg width="18" height="18"><use href="#icon-home"/></svg>
+                    Início
+                </a>
+                </li>
+                <li class="nav-item">
+                <a href="#" class="nav-link justify-content-start gap-3">
+                    <svg width="18" height="18"><use href="#icon-speedometer"/></svg>
+                    Painel de controle
+                </a>
+                </li>
+                <li class="nav-item">
+                <a href="#" class="nav-link justify-content-start gap-3">
+                    <svg width="18" height="18"><use href="#icon-table"/></svg>
+                    Pedidos
+                </a>
+                </li>
+                <li class="nav-item">
+                <a href="#" class="nav-link justify-content-start gap-3">
+                    <svg width="18" height="18"><use href="#icon-grid"/></svg>
+                    Produtos
+                </a>
+                </li>
+                <li class="nav-item">
+                <a href="#" class="nav-link justify-content-start gap-3">
+                    <svg width="18" height="18"><use href="#icon-people"/></svg>
+                    Clientes
+                </a>
+                </li>
+            </ul>
+            </div>
+
+            <div class="mt-auto pt-4">
+            <hr class="border-secondary-subtle mb-4">
+                <div class="dropdown position-relative">
+                    <a href="#" class="d-flex align-items-center fg-white text-decoration-none gap-3" data-bs-toggle="menu" aria-expanded="false">
+                        <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center fw-bold fg-white" style="width: 32px; height: 32px; font-size: 13px;">A</div>
+                        <strong>mdo</strong>
+                        <span class="ms-auto fs-xs">&#9662;</span>
+                    </a>
+                    <ul class="menu shadow">
+                        <li><a class="menu-item" href="#">Novo projeto...</a></li>
+                        <li><a class="menu-item" href="#">Definições</a></li>
+                        <li><a class="menu-item" href="#">Perfil</a></li>
+                        <li><hr class="menu-divider"></li>
+                        <li><a class="menu-item" href="#">Terminar sessão</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </dialog>
+</aside>

@@ -1,7 +1,6 @@
 from django.db.models import Q
-from savemore.models import Movement
 
-month = {
+MONTHS = {
     'janeiro': 1,
     'fevereiro': 2,
     'março': 3,
@@ -16,18 +15,30 @@ month = {
     'dezembro': 12,
 }
 
+def _parse_month(value: str):
+    if value in MONTHS:
+        return MONTHS[value]
+    if value.isdigit():
+        num = int(value)
+        if 1 <= num <= 12:
+            return num
+    return None
+
 def filter_movement(queryset, search):
     search=(search or '').strip().lower()
+    month_num = _parse_month(search)
     if search in ('receita', 'receitas'):
-        queryset= queryset.filter(Q(type='RECEITA'))
+        return queryset.filter(Q(type='RECEITA'))
 
-    elif search in ('despesa', 'despesas'):
-        queryset= queryset.filter(Q(type='DESPESA'))
+    if search in ('despesa', 'despesas'):
+        return queryset.filter(Q(type='DESPESA'))
 
-    elif search in month:
-        queryset= queryset.filter(Q(date__month=month[search]))
+    if month_num is not None:
+        return queryset.filter(Q(date__month=month_num))
 
-    elif search:
-        queryset= queryset.filter(Q(description__icontains=search))
+    if len(search)==4 and search.isdigit():
+        year = int(search)
+        return queryset.filter(Q(date__year=year))
 
-    return queryset
+
+    return queryset.filter(Q(description__icontains=search))

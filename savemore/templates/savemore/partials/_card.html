@@ -1,0 +1,27 @@
+{% load filter_value %}
+<div class="row row-cols-1 md:row-cols-3 g-4 mb-4">
+    <div class="col">
+        <div class="card h-100 theme-primary">
+            <div class="card-body text-center">
+                <h2 class="card-title"><strong>RECEITA</strong></h2>
+                <p class="fs-2xl fw-bold fg-success mb-0">{{ total_receita|format_value }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 theme-primary">
+            <div class="card-body text-center">
+                <h2 class="card-title"><strong>DESPESA</strong></h2>
+                <p class="fs-2xl fw-bold fg-danger mb-0">{{ total_despesa|format_value }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 theme-primary">
+            <div class="card-body text-center">
+                <h2 class="card-title"><strong>SALDO</strong></h2>
+                <p class="fs-2xl fw-bold {% if total_balance > 0 %}fg-success {% else %}fg-danger{% endif %}  mb-0">{{ total_balance|format_value }}</p>
+            </div>
+        </div>
+    </div>
+</div>

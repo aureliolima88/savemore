@@ -10,7 +10,7 @@
 <form method="post" action="">
     {% csrf_token %}
     {{form.as_p}}
-    {% if form.instance.pk %}
+    {% if update %}
     <button type="submit">Atualizar</button>
     {% else %}
     <button type="submit">novo movimento</button>

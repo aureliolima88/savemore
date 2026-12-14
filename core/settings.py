@@ -27,7 +27,9 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+LOGIN_URL = 'savemore:home'
 LOGIN_REDIRECT_URL = 'savemore:home'
+
 
 # Application definition
 
